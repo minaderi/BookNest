@@ -156,7 +156,7 @@
                 <a class="mybook" asp-page="/Books/Details" asp-route-id="@k.BookId">
                     @if (!string.IsNullOrWhiteSpace(k.Book.CoverImageUrl))
                     {
-                        <img src="@k.Book.CoverImageUrl" alt="@k.Book.Title" />
+                        <img src="@k.Book.KapakUrl" alt="@k.Book.Title" />
                     }
                     else
                     {

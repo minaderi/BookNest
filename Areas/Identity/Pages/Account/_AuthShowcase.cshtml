@@ -1,0 +1,47 @@
+@* Giriş ve kayıt sayfalarındaki soluk kapak duvarı ve sol tanıtım paneli *@
+@{
+    var wall = new[]
+    {
+        "blackbag.jpg", "johnofjohn.jpg", "maywefeedtheking.jpg", "strout.jpg", "thedisappearers.jpeg",
+        "theendofeveything.jpg", "243808687.jpg", "214152261.jpg", "206318521.jpg", "139400713.jpg",
+        "51791252.jpg", "34051011.jpg", "128029.jpg", "48037.jpg", "12923.jpg", "17245.jpg",
+        "32929156.jpg", "35031085.jpg", "856279.jpg", "93136.jpg", "93157.jpg"
+    };
+    var fan = new[] { "34051011.jpg", "51791252.jpg", "strout.jpg", "139400713.jpg", "128029.jpg" };
+}
+
+<div class="bn-auth-wall" aria-hidden="true">
+    @for (var i = 0; i < 3; i++)
+    {
+        foreach (var cover in wall)
+        {
+            <img src="~/images/covers/@cover" alt="" loading="lazy" />
+        }
+    }
+</div>
+
+<div class="bn-auth-showcase">
+    <h2 class="bn-auth-tagline">Meet your next<br /><em>favorite book.</em></h2>
+
+    <div class="bn-auth-fan" aria-hidden="true">
+        @foreach (var cover in fan)
+        {
+            <img src="~/images/covers/@cover" alt="" />
+        }
+    </div>
+
+    <ul class="bn-auth-features">
+        <li>
+            <strong>Keep track of your reading</strong>
+            <span>Organize books into Want to Read, Currently Reading and Read.</span>
+        </li>
+        <li>
+            <strong>Rate and review</strong>
+            <span>Share what you thought and see what other readers say.</span>
+        </li>
+        <li>
+            <strong>Find what to read next</strong>
+            <span>Get picks based on the authors and genres you love.</span>
+        </li>
+    </ul>
+</div>

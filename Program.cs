@@ -34,6 +34,12 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options =>
 builder.Services.AddRazorPages();
 builder.Services.AddControllers(); // Flutter uygulaması için /api/... adresleri
 
+// Swagger: API'leri tarayıcıda listeleyen ve test etmeyi sağlayan sayfa (/swagger)
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new() { Title = "BookNest API", Version = "v1" });
+});
+
 // Flutter'ı Chrome'da çalıştırırsan farklı bir porttan istek atar, ona izin ver
 builder.Services.AddCors(options =>
 {
@@ -52,6 +58,13 @@ if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
     app.UseHsts();
+}
+
+// Swagger sadece geliştirme ortamında açık (canlıda API listesi herkese görünmesin)
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
 // /api isteklerini HTTPS'e yönlendirme: emülatör localhost sertifikasına güvenmez

@@ -1,6 +1,10 @@
 using System.ComponentModel.DataAnnotations;
+using System.Security.Claims;
+using System.Text;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.JsonWebTokens;
+using Microsoft.IdentityModel.Tokens;
 
 namespace BookNest.Controllers.Api
 {
@@ -12,15 +16,17 @@ namespace BookNest.Controllers.Api
     public class AuthApiController : ControllerBase
     {
         private readonly UserManager<IdentityUser> _userManager;
+        private readonly IConfiguration _config;
 
-        public AuthApiController(UserManager<IdentityUser> userManager)
+        public AuthApiController(UserManager<IdentityUser> userManager, IConfiguration config)
         {
             _userManager = userManager;
+            _config = config;
         }
 
-        // POST /api/auth/register -> yeni hesap açar (veritabanına yazar)
+        // POST /api/auth/register -> yeni hesap açar (veritabanına yazar) ve token verir
         [HttpPost("register")]
-        public async Task<ActionResult<KullaniciDto>> Register(KayitIstegi istek)
+        public async Task<ActionResult<GirisCevabi>> Register(KayitIstegi istek)
         {
             var user = new IdentityUser
             {
@@ -35,12 +41,12 @@ namespace BookNest.Controllers.Api
                 return BadRequest(new { message = HataMesaji(sonuc) });
             }
 
-            return Ok(await DtoYap(user));
+            return Ok(await CevapYap(user));
         }
 
         // POST /api/auth/login -> e-posta veya kullanıcı adıyla giriş (webdeki gibi)
         [HttpPost("login")]
-        public async Task<ActionResult<KullaniciDto>> Login(GirisIstegi istek)
+        public async Task<ActionResult<GirisCevabi>> Login(GirisIstegi istek)
         {
             var giris = istek.Login.Trim();
             var user = await _userManager.FindByEmailAsync(giris)
@@ -51,12 +57,37 @@ namespace BookNest.Controllers.Api
                 return Unauthorized(new { message = "Incorrect email/username or password." });
             }
 
-            return Ok(await DtoYap(user));
+            return Ok(await CevapYap(user));
         }
 
-        private async Task<KullaniciDto> DtoYap(IdentityUser user) =>
-            new(user.UserName ?? "", user.Email ?? "",
-                await _userManager.IsInRoleAsync(user, "Admin"));
+        // Kullanıcı bilgisi + 7 gün geçerli giriş anahtarı (token)
+        private async Task<GirisCevabi> CevapYap(IdentityUser user)
+        {
+            var roller = await _userManager.GetRolesAsync(user);
+
+            var claims = new List<Claim>
+            {
+                new(ClaimTypes.NameIdentifier, user.Id),
+                new(ClaimTypes.Name, user.UserName ?? ""),
+                new(ClaimTypes.Email, user.Email ?? "")
+            };
+            claims.AddRange(roller.Select(r => new Claim(ClaimTypes.Role, r)));
+
+            var bitis = DateTime.UtcNow.AddDays(7);
+            var anahtar = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["Jwt:Key"]!));
+
+            var token = new JsonWebTokenHandler().CreateToken(new SecurityTokenDescriptor
+            {
+                Subject = new ClaimsIdentity(claims),
+                Issuer = _config["Jwt:Issuer"],
+                Audience = _config["Jwt:Audience"],
+                Expires = bitis,
+                SigningCredentials = new SigningCredentials(anahtar, SecurityAlgorithms.HmacSha256)
+            });
+
+            return new GirisCevabi(token, bitis, user.UserName ?? "", user.Email ?? "",
+                roller.Contains("Admin"));
+        }
 
         private static string HataMesaji(IdentityResult sonuc)
         {
@@ -68,8 +99,8 @@ namespace BookNest.Controllers.Api
         }
     }
 
-    // Uygulamaya dönen kullanıcı bilgisi (şifre asla geri gönderilmez)
-    public record KullaniciDto(string UserName, string Email, bool IsAdmin);
+    // Uygulamaya dönen bilgi (şifre asla geri gönderilmez)
+    public record GirisCevabi(string Token, DateTime ExpiresAt, string UserName, string Email, bool IsAdmin);
 
     public class KayitIstegi
     {

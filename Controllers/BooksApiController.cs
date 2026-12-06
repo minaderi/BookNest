@@ -1,6 +1,8 @@
 using System.ComponentModel.DataAnnotations;
 using BookNest.Data;
 using BookNest.Models;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -13,10 +15,12 @@ namespace BookNest.Controllers.Api
     public class BooksApiController : ControllerBase
     {
         private readonly AppDbContext _context;
+        private readonly IWebHostEnvironment _env; // kitaplar.json'un yerini bulmak için
 
-        public BooksApiController(AppDbContext context)
+        public BooksApiController(AppDbContext context, IWebHostEnvironment env)
         {
             _context = context;
+            _env = env;
         }
 
         // GET /api/books  -> tüm kitaplar
@@ -71,9 +75,10 @@ namespace BookNest.Controllers.Api
             return Ok(names);
         }
 
-        // POST /api/books -> yeni kitap ekler (Books/Import sayfasıyla aynı mantık)
+        // POST /api/books -> yeni kitap ekler (sadece admin)
         [HttpPost]
-        public async Task<ActionResult<BookDto>> Create(CreateBookRequest request)
+        [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = "Admin")]
+        public async Task<ActionResult<BookDto>> Create(KitapIstegi request)
         {
             var title = Truncate(request.Title.Trim(), 200);
             var author = Truncate(request.Author.Trim(), 150);
@@ -84,17 +89,6 @@ namespace BookNest.Controllers.Api
             if (exists)
                 return Conflict(new { message = $"\"{title}\" zaten kayıtlı." });
 
-            // Kategori yoksa oluştur
-            var categoryName = Truncate(
-                string.IsNullOrWhiteSpace(request.Category) ? "Diğer" : request.Category.Trim(), 100);
-
-            var category = await _context.Categories.FirstOrDefaultAsync(c => c.Name == categoryName);
-            if (category == null)
-            {
-                category = new Category { Name = categoryName };
-                _context.Categories.Add(category);
-            }
-
             var book = new Book
             {
                 Title = title,
@@ -102,18 +96,74 @@ namespace BookNest.Controllers.Api
                 Description = request.Description?.Trim() ?? "",
                 CoverImageUrl = request.CoverImageUrl?.Trim() ?? "",
                 PublishYear = request.PublishYear ?? 0,
-                Category = category
+                Category = await KategoriBulVeyaOlustur(request.Category)
             };
 
             _context.Books.Add(book);
             await _context.SaveChangesAsync();
 
-            var dto = new BookDto(book.Id, book.Title, book.Author, book.Description,
-                book.CoverImageUrl, book.PublishYear, category.Name);
+            // Ortak listeleri güncelle (Import sayfasıyla aynı)
+            await KitapDosyasi.YazAsync(_context, _env.ContentRootPath);
+            await SilinenKitaplar.CikarAsync(title, author, _env.ContentRootPath);
 
-            return CreatedAtAction(nameof(Get), new { id = book.Id }, dto);
+            return CreatedAtAction(nameof(Get), new { id = book.Id }, DtoYap(book));
         }
-                // ---------------- KAPAK RESİMLERİ ----------------
+
+        // PUT /api/books/5 -> kitabı düzenler (sadece admin)
+        [HttpPut("{id:int}")]
+        [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = "Admin")]
+        public async Task<ActionResult<BookDto>> Update(int id, KitapIstegi request)
+        {
+            var book = await _context.Books.FirstOrDefaultAsync(b => b.Id == id);
+            if (book == null)
+                return NotFound();
+
+            var title = Truncate(request.Title.Trim(), 200);
+            var author = Truncate(request.Author.Trim(), 150);
+
+            // Başka bir kitap zaten bu başlık ve yazarla kayıtlıysa izin verme
+            var cakisma = await _context.Books
+                .AnyAsync(b => b.Id != id && b.Title == title && b.Author == author);
+            if (cakisma)
+                return Conflict(new { message = $"\"{title}\" zaten kayıtlı." });
+
+            book.Title = title;
+            book.Author = author;
+            book.Description = request.Description?.Trim() ?? "";
+            book.CoverImageUrl = request.CoverImageUrl?.Trim() ?? "";
+            book.PublishYear = request.PublishYear ?? 0;
+            book.Category = await KategoriBulVeyaOlustur(request.Category);
+
+            await _context.SaveChangesAsync();
+            await KitapDosyasi.YazAsync(_context, _env.ContentRootPath);
+
+            return Ok(DtoYap(book));
+        }
+
+        // DELETE /api/books/5 -> kitabı ve ona bağlı her şeyi siler (sadece admin)
+        [HttpDelete("{id:int}")]
+        [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = "Admin")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var book = await _context.Books.FirstOrDefaultAsync(b => b.Id == id);
+            if (book == null)
+                return NotFound();
+
+            var title = book.Title;
+            var author = book.Author;
+
+            // Puan, yorum, beğeni, yanıt ve raf kayıtları veritabanı tarafından otomatik silinir
+            _context.Books.Remove(book);
+            await _context.SaveChangesAsync();
+
+            // Admin panelindeki silmeyle aynı: arkadaşların çektiğinde onlarda da silinsin
+            await KitapDosyasi.YazAsync(_context, _env.ContentRootPath);
+            await SilinenKitaplar.EkleAsync(title, author, _env.ContentRootPath);
+
+            return NoContent();
+        }
+
+        // ---------------- KAPAK RESİMLERİ ----------------
 
         private static readonly HttpClient _http = new();
 
@@ -157,6 +207,25 @@ namespace BookNest.Controllers.Api
             }
         }
 
+        // ---------------- YARDIMCILAR ----------------
+
+        // Kategori yoksa oluşturur
+        private async Task<Category> KategoriBulVeyaOlustur(string? ad)
+        {
+            var kategoriAdi = Truncate(string.IsNullOrWhiteSpace(ad) ? "Diğer" : ad.Trim(), 100);
+
+            var kategori = await _context.Categories.FirstOrDefaultAsync(c => c.Name == kategoriAdi);
+            if (kategori == null)
+            {
+                kategori = new Category { Name = kategoriAdi };
+                _context.Categories.Add(kategori);
+            }
+            return kategori;
+        }
+
+        private static BookDto DtoYap(Book b) =>
+            new(b.Id, b.Title, b.Author, b.Description, b.CoverImageUrl, b.PublishYear, b.Category.Name);
+
         private static string Truncate(string value, int max)
             => value.Length <= max ? value : value.Substring(0, max);
     }
@@ -171,8 +240,8 @@ namespace BookNest.Controllers.Api
         int PublishYear,
         string Category);
 
-    // Uygulamanın kitap eklerken gönderdiği bilgi
-    public class CreateBookRequest
+    // Kitap eklerken ve düzenlerken gönderilen bilgi
+    public class KitapIstegi
     {
         [Required, MaxLength(200)]
         public string Title { get; set; } = "";

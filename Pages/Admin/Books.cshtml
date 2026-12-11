@@ -160,7 +160,7 @@
                             <td>
                                 @if (!string.IsNullOrWhiteSpace(k.CoverImageUrl))
                                 {
-                                    <img src="@k.CoverImageUrl" class="admin-cover" alt="" />
+                                 <img src="@BookNest.Models.Book.KapakIyilestir(k.CoverImageUrl)" class="admin-cover" alt="" />
                                 }
                                 else
                                 {

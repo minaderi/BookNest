@@ -158,7 +158,7 @@
                     <a class="fy-book" asp-page="/Books/Details" asp-route-id="@o.Kitap.Id">
                         @if (!string.IsNullOrWhiteSpace(o.Kitap.CoverImageUrl))
                         {
-                            <img src="@o.Kitap.CoverImageUrl" alt="@o.Kitap.Title" loading="lazy" />
+                            <img src="@o.Kitap.KapakUrl" alt="@o.Kitap.Title" loading="lazy" />
                         }
                         else
                         {

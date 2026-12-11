@@ -235,7 +235,7 @@
                 <div class="stack-item" style="transform: rotate(@(rots[i])deg);">
                     @if (i < Model.FeaturedBooks.Count && !string.IsNullOrWhiteSpace(Model.FeaturedBooks[i].CoverImageUrl))
                     {
-                        <img src="@Model.FeaturedBooks[i].CoverImageUrl" alt="@Model.FeaturedBooks[i].Title" />
+                        <img src="@Model.FeaturedBooks[i].KapakUrl" alt="@Model.FeaturedBooks[i].Title" />
                     }
                     else
                     {
@@ -256,7 +256,7 @@
                 <a class="welcome-book" asp-page="/Books/Details" asp-route-id="@b.Id">
                     @if (!string.IsNullOrWhiteSpace(b.CoverImageUrl))
                     {
-                        <img src="@b.CoverImageUrl" alt="@b.Title" style="width:100%; aspect-ratio:2/3; object-fit:cover; border-radius:6px;" />
+                        <img src="@b.KapakUrl" alt="@b.Title" style="width:100%; aspect-ratio:2/3; object-fit:cover; border-radius:6px;" />
                     }
                     else
                     {

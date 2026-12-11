@@ -1,7 +1,16 @@
 [
   {
+<<<<<<< HEAD
     "Title": "Osmanli tarih ve müverrihleri",
     "Author": "Mehmed Cemaleddin Efendi"
+=======
+    "Title": "Akhilleus'un Şarkısı",
+    "Author": "Madeline Miller"
+  },
+  {
+    "Title": "Ben, Kirke",
+    "Author": "Madeline Miller"
+>>>>>>> 32ce6cee4d4758522365641d76084dd0127da433
   },
   {
     "Title": "The Winds of Dune",

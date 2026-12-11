@@ -10,38 +10,28 @@
         <p class="lead text-muted">Organize your reading, discover new books and write reviews.</p>
     </div>
 
-    <h2 class="mb-4 border-bottom pb-2">The Booker Prize 2026 Shortlist</h2>
-
-    <div class="row row-cols-1 row-cols-md-4 g-4">
-        @if (Model.Books != null && Model.Books.Count > 0)
-        {
-            @foreach (var book in Model.Books)
-            {
-                <div class="col">
-                    <div class="card h-100 shadow-sm border-0">
-                        <img src="@(string.IsNullOrEmpty(book.CoverImageUrl) ? "https://via.placeholder.com/150" : book.CoverImageUrl)" 
-                             class="card-img-top" alt="@book.Title" style="height: 300px; object-fit: contain;">
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title fw-bold text-dark">@book.Title</h5>
-                            <p class="card-text text-muted mb-1">by @book.Author</p>
-                            @if (book.Category != null)
-                            {
-                                <span class="bn-tag mb-3 align-self-start">@book.Category.Name</span>
-                            }
-                            <a asp-page="/Books/Details" asp-route-id="@book.Id"
-   class="btn btn-outline-dark mt-auto btn-sm">
-    View Details
-</a>
-                      </div>
-                    </div>
-                </div>
-            }
-        }
-        else
-        {
-            <div class="col-12 text-center py-5">
-                <p class="text-muted fs-5">No books have been added yet.</p>
+    @foreach (var liste in Model.Listeler)
+    {
+        <section class="bn-shelf">
+            <div class="bn-shelf-header">
+                <h2 class="bn-shelf-title">@liste.Baslik</h2>
+                <button type="button" class="bn-shelf-next" aria-label="Scroll right"
+                        onclick="this.closest('.bn-shelf').querySelector('.bn-shelf-row').scrollBy({ left: 600, behavior: 'smooth' })">
+                    &#8250;
+                </button>
             </div>
-        }
-    </div>
+
+            <div class="bn-shelf-row">
+                @foreach (var kitap in liste.Kitaplar)
+                {
+                    <a class="bn-shelf-book"
+                       href="@(kitap.Id != null ? Url.Page("/Books/Details", new { id = kitap.Id }) : null)">
+                        <img src="@kitap.Kapak" alt="@kitap.Baslik" loading="lazy" />
+                        <div class="bn-shelf-book-title">@kitap.Baslik</div>
+                        <div class="bn-shelf-book-author">@kitap.Yazar</div>
+                    </a>
+                }
+            </div>
+        </section>
+    }
 </div>

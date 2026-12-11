@@ -401,7 +401,7 @@
 
                     @if (!string.IsNullOrWhiteSpace(b.CoverImageUrl))
                     {
-                        <img src="@b.CoverImageUrl" alt="@b.Title" loading="lazy" />
+                       <img src="@BookNest.Models.Book.KapakIyilestir(b.CoverImageUrl)" alt="@b.Title" loading="lazy" />
                     }
                     else
                     {

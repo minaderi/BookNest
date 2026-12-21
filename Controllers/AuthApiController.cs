@@ -1,6 +1,8 @@
 using System.ComponentModel.DataAnnotations;
 using System.Security.Claims;
 using System.Text;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.JsonWebTokens;
@@ -60,6 +62,32 @@ namespace BookNest.Controllers.Api
             return Ok(await CevapYap(user));
         }
 
+        // POST /api/auth/change-password -> giriş yapmış kullanıcının şifresini değiştirir.
+        // Mevcut şifre yanlışsa 400 döner. Webdeki hesabın şifresi de değişmiş olur.
+        [HttpPost("change-password")]
+        [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+        public async Task<IActionResult> ChangePassword(SifreDegistirmeIstegi istek)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var user = userId == null ? null : await _userManager.FindByIdAsync(userId);
+            if (user == null)
+            {
+                return Unauthorized(new { message = "Please log in again." });
+            }
+
+            var sonuc = await _userManager.ChangePasswordAsync(user, istek.CurrentPassword, istek.NewPassword);
+            if (!sonuc.Succeeded)
+            {
+                if (sonuc.Errors.Any(e => e.Code == "PasswordMismatch"))
+                {
+                    return BadRequest(new { message = "Old password is incorrect." });
+                }
+                return BadRequest(new { message = HataMesaji(sonuc) });
+            }
+
+            return Ok(new { message = "Password updated." });
+        }
+
         // Kullanıcı bilgisi + 7 gün geçerli giriş anahtarı (token)
         private async Task<GirisCevabi> CevapYap(IdentityUser user)
         {
@@ -112,6 +140,15 @@ namespace BookNest.Controllers.Api
 
         [Required]
         public string Password { get; set; } = "";
+    }
+
+    public class SifreDegistirmeIstegi
+    {
+        [Required]
+        public string CurrentPassword { get; set; } = "";
+
+        [Required]
+        public string NewPassword { get; set; } = "";
     }
 
     public class GirisIstegi

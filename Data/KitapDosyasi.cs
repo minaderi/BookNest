@@ -45,9 +45,12 @@ namespace BookNest.Data
             await File.WriteAllTextAsync(DosyaYolu(projeKlasoru), json);
         }
 
+        // Bundan kısa açıklamalar "eksik" sayılır ve kitaplar.json'dan güncellenir
+        private const int KisaAciklamaSiniri = 60;
+
         // kitaplar.json'daki kitaplardan veritabanında olmayanları ekler.
-        // Veritabanında olan ama açıklaması boş kalan kitapların açıklamasını da
-        // kitaplar.json'dan doldurur (dolu açıklamalara dokunmaz).
+        // Veritabanında olan ama açıklaması boş ya da çok kısa olan kitapların açıklamasını da
+        // kitaplar.json'dan doldurur (gerçek, uzun açıklamalara dokunmaz).
         // Kaç kitap eklendiğini ve kaç açıklamanın doldurulduğunu döndürür.
         public static async Task<(int Eklenen, int Guncellenen)> YukleAsync(AppDbContext context, string projeKlasoru)
         {
@@ -65,11 +68,14 @@ namespace BookNest.Data
                 if (string.IsNullOrWhiteSpace(k.Title) || string.IsNullOrWhiteSpace(k.Author))
                     continue;
 
-                // Aynı başlık + yazar zaten varsa ekleme; açıklaması boşsa doldur
+                // Aynı başlık + yazar zaten varsa ekleme; açıklaması boş ya da çok kısaysa
+                // (ör. "Booker Shortlist 2026 Adayı") kitaplar.json'daki daha uzun açıklamayla değiştir
                 var mevcut = await context.Books.FirstOrDefaultAsync(b => b.Title == k.Title && b.Author == k.Author);
                 if (mevcut != null)
                 {
-                    if (string.IsNullOrWhiteSpace(mevcut.Description) && !string.IsNullOrWhiteSpace(k.Description))
+                    var eskiAciklama = (mevcut.Description ?? "").Trim();
+                    var yeniAciklama = (k.Description ?? "").Trim();
+                    if (eskiAciklama.Length < KisaAciklamaSiniri && yeniAciklama.Length > eskiAciklama.Length)
                     {
                         mevcut.Description = k.Description;
                         guncellenen++;

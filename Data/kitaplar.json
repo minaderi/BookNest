@@ -8,6 +8,14 @@
     "Category": "Fiction"
   },
   {
+    "Title": "A Thousand Splendid Suns",
+    "Author": "Khaled Hosseini",
+    "Description": "Evlilik dışı doğduğu için dışlanan Meryem, on beş yaşında kendisinden çok büyük bir adamla evlendirilir. Yıllar sonra savaşta ailesini kaybeden genç Leyla da aynı evin ikinci karısı olur. Afganistan'ın Sovyet işgalinden Taliban dönemine uzanan otuz yıl boyunca, iki kadın arasında beklenmedik bir dostluk doğar. Uçurtma Avcısı'nın yazarı Khaled Hosseini'nin romanı.",
+    "CoverImageUrl": "/images/covers/128029.jpg",
+    "PublishYear": 2007,
+    "Category": "Fiction"
+  },
+  {
     "Title": "Annemin Uyurgezer Geceleri",
     "Author": "Ayfer Tunç",
     "Description": "Ekonomi profesörü Şehnaz, kuralcı ve kontrolcü bir öğretmen olan uyurgezer annesi Ayhan Hanım'la aynı evde yaşar. Annesinin uyurgezer gecelerinde ortaya dökülen aile sırları, Şehnaz'ın unutma yetisini yitirmesine yol açar. Ayfer Tunç, üç kuşak kadının hikâyesi üzerinden Osmanlı'dan bugüne uzanan kadınlık deneyimini anlatıyor.",
@@ -50,7 +58,7 @@
   {
     "Title": "Black Bag",
     "Author": "Luke Kennard",
-    "Description": "Booker Shortlist 2026 Adayı",
+    "Description": "Parasız ve işsiz bir oyuncu, bir üniversitede psikoloji deneyi yürüten Dr. Blend'in yanında iş bulur: görevi, büyük siyah bir torbanın içinde amfinin arka sırasında sessizce oturmaktır. 1960'lardaki gerçek bir deneyden yola çıkan roman, kampüsün dışına taşarak kripto para avcıları ve tuhaf tarikatçılarla dolu bir maceraya dönüşür. Luke Kennard; anonimlik, internet dolandırıcılıkları ve belirsiz zamanlarda aşk bulmak üzerine komik ve dokunaklı bir hikâye anlatıyor. 2026 Booker Ödülü kısa listesinde yer aldı.",
     "CoverImageUrl": "/images/black-bag.jpg",
     "PublishYear": 2026,
     "Category": "Fiction"
@@ -62,6 +70,14 @@
     "CoverImageUrl": "https://covers.openlibrary.org/b/id/15515924-L.jpg",
     "PublishYear": 2008,
     "Category": "Fiction"
+  },
+  {
+    "Title": "Carmilla",
+    "Author": "J. Sheridan Le Fanu",
+    "Description": "Avusturya'nın Styria bölgesinde, babasıyla ıssız bir şatoda yaşayan genç Laura'nın hayatına, bir araba kazası sonrası gizemli ve güzel Carmilla girer. İki genç kadın arasında yakın bir dostluk başlarken, bölgedeki kızlar birer birer açıklanamayan bir hastalıkla ölmeye başlar. Drakula'dan çeyrek yüzyıl önce yazılan bu kısa roman, vampir edebiyatının öncülerinden biridir.",
+    "CoverImageUrl": "/images/covers/48037.jpg",
+    "PublishYear": 1872,
+    "Category": "Gothic"
   },
   {
     "Title": "Dear Debbie",
@@ -88,6 +104,14 @@
     "Category": "Fiction"
   },
   {
+    "Title": "Dracula",
+    "Author": "Bram Stoker",
+    "Description": "Genç avukat Jonathan Harker, bir emlak işi için Transilvanya'daki Kont Drakula'nın şatosuna gider ve ev sahibinin korkunç sırrını keşfeder. Drakula İngiltere'ye geçince Harker, nişanlısı Mina, Profesör Van Helsing ve arkadaşları onu durdurmak için bir araya gelir. Mektuplar ve günlüklerle anlatılan roman, en ünlü vampir hikâyesidir.",
+    "CoverImageUrl": "/images/covers/17245.jpg",
+    "PublishYear": 1897,
+    "Category": "Gothic"
+  },
+  {
     "Title": "Dungeon Crawler Carl",
     "Author": "Matt Dinniman",
     "Description": "The apocalypse will be televised!\r\n\r\nA man. His ex-girlfriend's cat. A sadistic game show unlike anything in the universe: a dungeon crawl where survival depends on killing your prey in the most entertaining way possible.\r\n\r\nIn a flash, every human-erected construction on Earth—from Buckingham Palace to the tiniest of sheds—collapses in a heap, sinking into the ground.\r\n\r\nThe buildings and all the people inside have all been atomized and transformed into the dungeon: an 18-level labyrinth filled with traps, monsters, and loot. A dungeon so enormous, it circles the entire globe.\r\n\r\nOnly a few dare venture inside. But once you're in, you can't get out. And what's worse, each level has a time limit. You have but days to find a staircase to the next level down, or it's game over. In this game, it's not about your strength or your dexterity. It's about your followers, your views. Your clout. It's about building an audience and killing those goblins with style.\r\n\r\nYou can't just survive here. You gotta survive big.\r\n\r\nYou gotta fight with vigor, with excitement. You gotta make them stand up and cheer. And if you do have that \"it\" factor, you may just find yourself with a following. That's the only way to truly survive in this game—with the help of the loot boxes dropped upon you by the generous benefactors watching from across the galaxy.\r\n\r\nThey call it Dungeon Crawler World. But for Carl, it's anything but a game.",
@@ -104,6 +128,14 @@
     "Category": "Science Fiction"
   },
   {
+    "Title": "Flesh",
+    "Author": "David Szalay",
+    "Description": "Macaristan'da annesiyle yaşayan içine kapanık genç István, yaşça büyük komşusuyla bir ilişkiye sürüklenir ve bu ilişkinin sonuçları tüm hayatını belirler. Islahevi, Irak'ta askerlik ve Londra'da zengin bir ailenin şoförlüğü ile yükselen, sonra çöken bir hayat... David Szalay, az konuşan bir adamın bedeni, arzuları ve kaderi üzerinden erkekliği anlatıyor. Roman 2025 Booker Ödülü'nü kazandı.",
+    "CoverImageUrl": "/images/covers/214152261.jpg",
+    "PublishYear": 2025,
+    "Category": "Fiction"
+  },
+  {
     "Title": "Flowers for Algernon",
     "Author": "Daniel Keyes",
     "Description": "Until he was thirty-two, Charlie Gordon --gentle, amiable, oddly engaging-- had lived in a kind of mental twilight. He knew knowledge was important and had learned to read and write after a fashion, but he also knew he wasn't nearly as bright as most of the people around him. There was even a white mouse named Algernon who outpaced Charlie in some ways. But a remarkable operation had been performed on Algernon, and now he was a genius among mice. Suppose Charlie underwent a similar operation...",
@@ -118,6 +150,14 @@
     "CoverImageUrl": "https://covers.openlibrary.org/b/id/14407898-L.jpg",
     "PublishYear": 2023,
     "Category": "Fantasy"
+  },
+  {
+    "Title": "Frankenstein",
+    "Author": "Mary Shelley",
+    "Description": "Genç bilim insanı Victor Frankenstein, ölü bedenlerden bir yaratık yapıp ona hayat verir; ama yarattığı varlığın görünüşünden dehşete düşüp onu terk eder. Yalnız ve dışlanmış yaratık, kendisini yaratana karşı korkunç bir intikam yoluna girer. Mary Shelley'nin on dokuz yaşında yazdığı bu roman, bilimkurgunun ilk örneklerinden biri sayılır.",
+    "CoverImageUrl": "/images/covers/35031085.jpg",
+    "PublishYear": 1818,
+    "Category": "Gothic"
   },
   {
     "Title": "Gece Yarısı Kütüphanesi",
@@ -176,6 +216,22 @@
     "Category": "Fiction"
   },
   {
+    "Title": "John of John",
+    "Author": "Douglas Stuart",
+    "Description": "Yirmi iki yaşındaki John-Calum 'Cal' Macleod, üniversiteyi bitirip borç ve bir tekstil diplomasıyla İskoçya'nın Dış Hebrid adalarındaki Harris'e, babasının yanına döner. Ailesinden eşcinsel olduğunu saklayan Cal ile öfkeli babası John arasındaki gerilim, babanın geçmişindeki sırlar ortaya çıktıkça derinleşir. Shuggie Bain'in yazarı Douglas Stuart, aile, beklentiler ve memleketle hesaplaşma üzerine bir roman yazdı. 2026 Booker Ödülü kısa listesinde yer aldı.",
+    "CoverImageUrl": "/images/covers/johnofjohn.jpg",
+    "PublishYear": 2026,
+    "Category": "Fiction"
+  },
+  {
+    "Title": "Just Kids",
+    "Author": "Patti Smith",
+    "Description": "Şarkıcı ve şair Patti Smith, 1960'ların sonunda New York'a geldiğinde genç fotoğrafçı Robert Mapplethorpe ile tanışır. İkisi yoksulluk içinde, Chelsea Oteli'nde ve sanat dünyasının kıyısında birlikte büyür, birbirlerinin ilham kaynağı olur. Smith'in bu anı kitabı, bir dostluğun, aşkın ve sanatçı olmanın hikâyesidir; 2010'da ABD Ulusal Kitap Ödülü'nü kazandı.",
+    "CoverImageUrl": "/images/covers/206318521.jpg",
+    "PublishYear": 2010,
+    "Category": "Biography & Autobiography"
+  },
+  {
     "Title": "Karamazov Kardeşler Cilt:2",
     "Author": "Fyodor Dostoyevski",
     "Description": "Rus edebiyatının Puşkinler, Tolstoylar, Turgenyevlerle “soylu edebiyatı” halini aldığı 19. yüzyıla, yoksulluğun, acziyetin, suçun, sokağın, “halkın” sesini yüklenerek damgasını vuran büyük yazar Dostoyevski’nin ölmeden önce yazdığı son romandır Karamazov Kardeşler. Tüm edebî veriminin doruk noktasıdır. Karamazov Kardeşler, yazarın inanç ve akıl çelişkisini işleyişi bakımından, roman türünün diğer örneklerinden çok İlahi Komedya, Faust gibi metinlerle karşılaştırılabilir. Romanın bir diğer önemi, Rus aile yapısındaki (Dostoyevski’nin daha önce Delikanlı romanında işaret ettiği) bozulmayı iyice gözler önüne sermesidir. İçkici, şehvet düşkünü, ahlaksız bir babanın, oğullarından biri tarafından öldürülüşü, romanın hikâyesini oluşturur. Ancak bu cinayet bile, adalet kavramının tartışıldığı zeminlerden sadece biri olacaktır. “Tanrı varsa dünyada neden adalet yok?” sorusunun, aynı zamanda derin bir acının yansıması olduğunun ifadesi gibidir tüm roman. Dünyanın her yerinden, aralarında Freud, Einstein, Kafka, Camus, Sartre’ın da sayılabileceği geniş bir okur kitlesine, ilerleyen yıllarda da edebiyat ve felsefede yeni akımlara öncülük edecektir. Yordam Edebiyat bu büyük eseri, usta çevirmen Leyla Soykut’un Türkçesiyle sunuyor.",
@@ -208,6 +264,14 @@
     "Category": "Fiction"
   },
   {
+    "Title": "Lost Lambs",
+    "Author": "Madeline Cash",
+    "Description": "Bud ve Catherine Flynn'in evliliği yavaş yavaş çökmektedir; üç ergen kızları da kendi dertleriyle uğraşır. Bud, kilisedeki 'Lost Lambs' destek grubuna katılır ve işler giderek tuhaflaşır: küçük kasaba aile dramı, sonunda çılgın bir suç macerasına dönüşür. Madeline Cash'in ilk romanı, Amerikan aile hayatını, internet çağını ve milyarderlerin dünyasını kara mizahla hicvediyor.",
+    "CoverImageUrl": "/images/covers/243808687.jpg",
+    "PublishYear": 2026,
+    "Category": "Fiction"
+  },
+  {
     "Title": "Mad Mabel",
     "Author": "Sally Hepworth",
     "Description": "Meet Mad Mabel.\r\n\r\nElsie Mabel Fitzpatrick is eighty-one years old. She's lived on her idyllic street, Kenny Lane, for sixty years--longer than anyone else. Aside from being a curmudgeon who minds everyone else's business, few would suspect that Elsie has a past that she has worked exceedingly hard at concealing. Because when it comes to murder, no one ever suspects little girls or old ladies. And Elsie Mabel Fitzpatrick, once a little girl and now an old lady, has a strange history of people in her life coming to a foul end.\r\n\r\nWhen a new little girl (talkative, curious, nosy) moves into the neighborhood and stops at nothing to befriend Elsie, her carefully-constructed life threatens to come crashing down as the secrets in Elsie's past start coming to light. Who was \"Mad Mabel\" fifty years ago? Who is Elsie Fitzpatrick today? And if the past has a habit of repeating itself, who has the most to lose?",
@@ -224,11 +288,27 @@
     "Category": "Fiction"
   },
   {
+    "Title": "Martyr!",
+    "Author": "Kaveh Akbar",
+    "Description": "İran asıllı Amerikalı genç şair Cyrus Shams, annesini 1988'de vurulan bir yolcu uçağında kaybetmiştir; Indiana'da bağımlılıkla mücadele ederken hayatına anlam verecek bir 'şehitlik' arayışına takılır. Bu arayış onu, ölümcül hasta bir sanatçının New York'taki sergisine götürür. Kaveh Akbar'ın ilk romanı; yas, bağımlılık, kimlik ve sanat üzerine hem komik hem dokunaklı bir hikâye.",
+    "CoverImageUrl": "/images/covers/139400713.jpg",
+    "PublishYear": 2024,
+    "Category": "Fiction"
+  },
+  {
     "Title": "Masumiyet Müzesi",
     "Author": "Orhan Pamuk",
     "Description": "\"It was the happiest moment of my life, though I didn't know it.\" So begins the new novel, his first since winning the Nobel Prize, from the universally acclaimed author of Snow and My Name Is Red.It is 1975, a perfect spring in Istanbul. Kemal, scion of one of the city's wealthiest families, is about to become engaged to Sibel, daughter of another prominent family, when he encounters Fusun, a beautiful shopgirl and a distant relation. Once the long-lost cousins violate the code of virginity, a rift begins to open between Kemal and the world of the Westernized Istanbul bourgeosie--a world, as he lovingly describes it, with opulent parties and clubs, society gossip, restaurant rituals, picnics, and mansions on the Bosphorus, infused with the melancholy of decay--until finally he breaks off his engagement to Sibel. But his resolve comes too late.For eight years Kemal will find excuses to visit another Istanbul, that of the impoverished backstreets where Fusun, her heart now hardened, lives with her parents, and where Kemal discovers the consolations of middle-class life at a dinner table in front of the television. His obsessive love will also take him to the demimonde of Istanbul film circles (where he promises to make Fusun a star), a scene of seedy bars, run-down cheap hotels, and small men with big dreams doomed to bitter failure.In his feckless pursuit, Kemal becomes a compulsive collector of objects that chronicle his lovelorn progress and his afflicted heart's reactions: anger and impatience, remorse and humiliation, deluded hopes of recovery, and daydreams that transform Istanbul into a cityscape of signs and specters of his beloved, from whom now he can extract only meaningful glances and stolen kisses in cars, movie houses, and shadowy corners of parks. A last change to realize his dream will come to an awful end before Kemal discovers that all he finally can possess, certainly and eternally, is the museum he has created of his collection, this map of a society's manners and mores, and of one man's broken heart.A stirring exploration of the nature of romantic attachment and of the mysterious allure of collecting, The Museum of Innocence also plumbs the depths of an Istanbul half Western and half traditional--its emergent modernity, its vast cultural history. This is Orhan Pamuk's greatest achievement.From the Hardcover edition.",
     "CoverImageUrl": "https://covers.openlibrary.org/b/id/6306596-L.jpg",
     "PublishYear": 2008,
+    "Category": "Fiction"
+  },
+  {
+    "Title": "May We Feed the King",
+    "Author": "Rebecca Perry",
+    "Description": "Roman iki kol hâlinde ilerler: bugünde, tarihi bir binada bir yıldönümü için sahneler kuran isimsiz bir küratör; geçmişte ise tahtı hiç istemediği hâlde kral olan ve danışmanlarının beklediği gibi yönetmeyi reddeden üçüncü bir kardeş. İsimlerin, tarihlerin ve yerlerin bilerek söylenmediği bu tuhaf ve büyüleyici ilk roman; yemek, iştah ve tarihin güvenilmezliği üzerine. Rebecca Perry'nin romanı 2026 Booker Ödülü kısa listesinde yer aldı.",
+    "CoverImageUrl": "/images/covers/maywefeedtheking.jpg",
+    "PublishYear": 2026,
     "Category": "Fiction"
   },
   {
@@ -254,6 +334,14 @@
     "CoverImageUrl": "https://covers.openlibrary.org/b/id/14826089-L.jpg",
     "PublishYear": 2025,
     "Category": "Fantasy"
+  },
+  {
+    "Title": "Pachinko",
+    "Author": "Min Jin Lee",
+    "Description": "1900'lerin başında Kore'de genç Sunja, evli olduğunu bilmediği zengin bir adamdan hamile kalır ve onu kabul eden bir din adamıyla evlenip Japonya'ya göç eder. Roman, Japonya'da ayrımcılıkla mücadele eden Koreli bir ailenin dört kuşaklık hikâyesini anlatır. Min Jin Lee'nin bu destansı romanı aile, kimlik, aidiyet ve hayatta kalma üzerine.",
+    "CoverImageUrl": "/images/covers/34051011.jpg",
+    "PublishYear": 2017,
+    "Category": "Fiction"
   },
   {
     "Title": "Project Hail Mary",
@@ -328,6 +416,14 @@
     "Category": "Fiction"
   },
   {
+    "Title": "The Castle of Otranto",
+    "Author": "Horace Walpole",
+    "Description": "Otranto prensi Manfred'in oğlu, düğün günü gökten düşen dev bir miğferin altında kalarak ölür. Soyunun sürmesi için çaresizleşen Manfred, oğlunun nişanlısı Isabella'yla evlenmeye karar verir; şatoda ise eski bir kehanet ve doğaüstü olaylar birbirini izler. Horace Walpole'un bu eseri, edebiyat tarihinin ilk gotik romanı kabul edilir.",
+    "CoverImageUrl": "/images/covers/12923.jpg",
+    "PublishYear": 1764,
+    "Category": "Gothic"
+  },
+  {
     "Title": "The Correspondent",
     "Author": "Virginia Evans",
     "Description": "Throughout her life Sybil Van Antwerp has used letters to make sense of the world and her place in it. Most mornings around half past ten Sybil sits down to write letters—to her brother, to her best friend, to the president of the university who will not allow her to audit a class she desperately wants to take, to Joan Didion and Larry McMurtry to tell them what she thinks of their latest books, and to one person to whom she writes often yet never sends the letter.\r\n\r\nSybil expects her world to go on as it always has. A mother, grandmother, wife, divorcée, distinguished lawyer, she has lived a full life. But when letters from someone in her past force her to examine one of the most painful periods of her life, she realizes the letter she has been writing over the years needs to be read and that she cannot move forward until she finds it in her heart to offer forgiveness.",
@@ -338,7 +434,7 @@
   {
     "Title": "The Disappearers",
     "Author": "Marlon James",
-    "Description": "Booker Shortlist 2026 Adayı",
+    "Description": "1988'de Kingston, Jamaika'da bir grup eşcinsel erkek, bir hapishane oyunu için bir araya gelir; ancak bir linç saldırısı hepsinin hayatını altüst eder. Marlon James, yaklaşık yirmi yıla yayılan romanında hayatta kalanların Miami, Londra ve New York'a uzanan hikâyesini; günlükler, röportaj kayıtları ve farklı anlatıcılar üzerinden anlatıyor. Zulmün, yasın ve intikamın romanı olan kitap, 2026 Booker Ödülü kısa listesinde yer aldı.",
     "CoverImageUrl": "/images/disappearers.jpg",
     "PublishYear": 2026,
     "Category": "Fiction"
@@ -346,7 +442,7 @@
   {
     "Title": "The End of Everything",
     "Author": "M. John Harrison",
-    "Description": "Booker Shortlist 2026 Adayı",
+    "Description": "Phillip Tennent, İngiltere'nin çürüyen güneydoğu kıyısında, Manş Denizi'nin sahile vurduğu eşyaları toplayarak geçimini sağlar. Bir felaket gelmiştir ama kimse bunun tam olarak ne olduğunu bilmez. M. John Harrison, ekonomik çöküş, iklim krizi ve yapay zekâ çağının kaygılarını gizemli ve tuhaf bir kıyamet hikâyesinde birleştiriyor. Roman, 2026 Booker Ödülü'nü kazandı; Harrison bu ödülü alan ilk bilimkurgu yazarı oldu.",
     "CoverImageUrl": "/images/end-of-everything.jpg",
     "PublishYear": 2026,
     "Category": "Fiction"
@@ -358,6 +454,46 @@
     "CoverImageUrl": "https://covers.openlibrary.org/b/id/15105883-L.jpg",
     "PublishYear": 2022,
     "Category": "Thriller"
+  },
+  {
+    "Title": "The Italian",
+    "Author": "Ann Radcliffe",
+    "Description": "Napoli'de genç soylu Vincentio di Vivaldi, yoksul ve yetim Ellena'ya âşık olur; ancak oğlunun bu evliliğine karşı çıkan annesi, kötü ruhlu keşiş Schedoni ile anlaşarak âşıkları ayırmaya çalışır. Ellena bir manastıra kapatılır, Vivaldi ise Engizisyon'un zindanlarına düşer. Ann Radcliffe'in bu romanı, gotik edebiyatın en önemli eserlerinden biridir.",
+    "CoverImageUrl": "/images/covers/93136.jpg",
+    "PublishYear": 1797,
+    "Category": "Gothic"
+  },
+  {
+    "Title": "The Monk",
+    "Author": "Matthew Gregory Lewis",
+    "Description": "Madrid'in en saygın ve dindar keşişi Ambrosio, manastıra kılık değiştirerek giren gizemli Matilda tarafından baştan çıkarılır. Tek bir günahla başlayan düşüş onu yalanlara, büyüye ve cinayete sürükler. Matthew Lewis'in yirmi yaşında yazdığı bu roman, yayımlandığında skandal yaratmış ve gotik edebiyatın en karanlık örneklerinden biri olmuştur.",
+    "CoverImageUrl": "/images/covers/93157.jpg",
+    "PublishYear": 1796,
+    "Category": "Gothic"
+  },
+  {
+    "Title": "The Old English Baron",
+    "Author": "Clara Reeve",
+    "Description": "Köylü olarak büyüyen erdemli genç Edmund Twyford, Lovel şatosunun yıllardır kapalı tutulan ve perili olduğu söylenen doğu kanadında geceyi geçirir. Orada gördükleri, şatonun geçmişindeki bir cinayeti ve kendi gerçek kimliğini ortaya çıkarır. Clara Reeve, Otranto Şatosu'ndan esinlendiği bu romanla gotik türün ilk örneklerinden birini verdi.",
+    "CoverImageUrl": "/images/covers/856279.jpg",
+    "PublishYear": 1778,
+    "Category": "Gothic"
+  },
+  {
+    "Title": "The Things We Never Say",
+    "Author": "Elizabeth Strout",
+    "Description": "Massachusetts kıyısında yaşayan 57 yaşındaki tarih öğretmeni Artie Dam, dışarıdan bakıldığında mutlu ve sevilen biridir; ama içten içe dağılmaktadır ve karısından sakladığı bir sırrı vardır. 2024 ABD seçimleri öncesinde geçen roman, insanların birbirine söyleyemediklerini ve yalnızlığı anlatıyor. Olive Kitteridge'in yazarı Elizabeth Strout'un bu romanı 2026 Booker Ödülü kısa listesinde yer aldı.",
+    "CoverImageUrl": "/images/covers/strout.jpg",
+    "PublishYear": 2026,
+    "Category": "Fiction"
+  },
+  {
+    "Title": "The Vanishing Half",
+    "Author": "Brit Bennett",
+    "Description": "Louisiana'da, açık tenli siyahların yaşadığı küçük bir kasabada büyüyen ikiz kardeşler Desiree ve Stella Vignes, on altı yaşında birlikte evden kaçar. Yıllar sonra Desiree kızıyla kasabaya döner; Stella ise beyaz biri gibi yaşamayı seçmiş ve geçmişini kocasından bile saklamıştır. Brit Bennett, ırk, kimlik ve aile bağları üzerine kuşaklara yayılan bir roman yazdı.",
+    "CoverImageUrl": "/images/covers/51791252.jpg",
+    "PublishYear": 2020,
+    "Category": "Fiction"
   },
   {
     "Title": "The Women",
@@ -382,6 +518,14 @@
     "CoverImageUrl": "https://covers.openlibrary.org/b/id/15256799-L.jpg",
     "PublishYear": 2025,
     "Category": "Fiction"
+  },
+  {
+    "Title": "Wuthering Heights",
+    "Author": "Emily Brontë",
+    "Description": "Yorkshire bozkırlarındaki Uğultulu Tepeler'e küçükken getirilen kimsesiz Heathcliff ile evin kızı Catherine arasında tutkulu bir bağ doğar. Catherine'in başka biriyle evlenmesi, Heathcliff'i iki aileyi kuşaklar boyu etkileyecek bir intikam yoluna sokar. Emily Brontë'nin tek romanı (Türkçede Uğultulu Tepeler), İngiliz edebiyatının en güçlü aşk hikâyelerinden biridir.",
+    "CoverImageUrl": "/images/covers/32929156.jpg",
+    "PublishYear": 1847,
+    "Category": "Gothic"
   },
   {
     "Title": "Yabancı",

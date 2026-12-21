@@ -34,7 +34,7 @@ namespace BookNest.Data
             if (eklenen > 0)
                 log.LogInformation("kitaplar.json'dan {Sayi} kitap eklendi.", eklenen);
             if (guncellenen > 0)
-                log.LogInformation("kitaplar.json'dan {Sayi} kitabın boş açıklaması dolduruldu.", guncellenen);
+                log.LogInformation("kitaplar.json'dan {Sayi} kitabın boş ya da kısa açıklaması güncellendi.", guncellenen);
 
             // 5) Admin'in sildiği kitaplar (Data/silinen-kitaplar.json): ekipte herkeste silinsin
             var silinen = await SilinenKitaplar.UygulaAsync(db, env.ContentRootPath);

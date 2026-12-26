@@ -236,6 +236,24 @@ namespace BookNest.Controllers.Api
             return NoContent();
         }
 
+        // ---------------- PUANLAR ----------------
+
+        // GET /api/my-reviews -> giriş yapan kişinin tüm puanları ve yorumları.
+        // Mobil uygulama puanları tek istekte yükleyebilsin diye.
+        // Kaydetmek ve silmek için ReviewsApiController kullanılır.
+        [HttpGet("my-reviews")]
+        public async Task<ActionResult<List<BenimYorumumDto>>> GetMyReviews()
+        {
+            var userId = KullaniciId;
+            var yorumlar = await _context.Reviews
+                .AsNoTracking()
+                .Where(r => r.UserId == userId)
+                .Select(r => new BenimYorumumDto(r.Id, r.BookId, r.Rating, r.Comment))
+                .ToListAsync();
+
+            return Ok(yorumlar);
+        }
+
         // ---------------- PROFİL ----------------
 
         // GET /api/users/me -> giriş yapan kişinin bilgileri ve sayıları
@@ -289,6 +307,9 @@ namespace BookNest.Controllers.Api
 
         public int? Year { get; set; }   // boş bırakılırsa bu yıl
     }
+
+    // Kişinin bir kitaba verdiği puan ve yorum
+    public record BenimYorumumDto(int Id, int BookId, int Rating, string Comment);
 
     // Profil bilgisi
     public record ProfilDto(string UserName, string Email, bool IsAdmin,

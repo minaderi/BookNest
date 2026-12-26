@@ -77,7 +77,9 @@ namespace BookNest.Pages.Books
             // Ekibin geri kalanı da bu kitabı alsın diye kitaplar.json'u güncelle
             await KitapDosyasi.YazAsync(_context, _env.ContentRootPath);
 
-          
+            // Daha önce silinmiş bir kitap tekrar eklendiyse silinenler listesinden çıkar,
+            // yoksa program bir sonraki açılışta onu yine siler
+            await SilinenKitaplar.CikarAsync(title, author, _env.ContentRootPath);
 
             Message = $"\"{title}\" was added.";
             return RedirectToPage(new { Q });

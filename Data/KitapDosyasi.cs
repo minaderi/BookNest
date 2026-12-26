@@ -45,27 +45,43 @@ namespace BookNest.Data
             await File.WriteAllTextAsync(DosyaYolu(projeKlasoru), json);
         }
 
+        // Bundan kısa açıklamalar "eksik" sayılır ve kitaplar.json'dan güncellenir
+        private const int KisaAciklamaSiniri = 60;
+
         // kitaplar.json'daki kitaplardan veritabanında olmayanları ekler.
-        // Kaç kitap eklendiğini döndürür.
-        public static async Task<int> YukleAsync(AppDbContext context, string projeKlasoru)
+        // Veritabanında olan ama açıklaması boş ya da çok kısa olan kitapların açıklamasını da
+        // kitaplar.json'dan doldurur (gerçek, uzun açıklamalara dokunmaz).
+        // Kaç kitap eklendiğini ve kaç açıklamanın doldurulduğunu döndürür.
+        public static async Task<(int Eklenen, int Guncellenen)> YukleAsync(AppDbContext context, string projeKlasoru)
         {
             var yol = DosyaYolu(projeKlasoru);
             if (!File.Exists(yol))
-                return 0; // henüz hiç kitap çekilmemiş
+                return (0, 0); // henüz hiç kitap çekilmemiş
 
             var json = await File.ReadAllTextAsync(yol);
             var kayitlar = JsonSerializer.Deserialize<List<KitapKaydi>>(json, JsonAyarlari) ?? new();
 
             var eklenen = 0;
+            var guncellenen = 0;
             foreach (var k in kayitlar)
             {
                 if (string.IsNullOrWhiteSpace(k.Title) || string.IsNullOrWhiteSpace(k.Author))
                     continue;
 
-                // Aynı başlık + yazar zaten varsa atla
-                var varMi = await context.Books.AnyAsync(b => b.Title == k.Title && b.Author == k.Author);
-                if (varMi)
+                // Aynı başlık + yazar zaten varsa ekleme; açıklaması boş ya da çok kısaysa
+                // (ör. "Booker Shortlist 2026 Adayı") kitaplar.json'daki daha uzun açıklamayla değiştir
+                var mevcut = await context.Books.FirstOrDefaultAsync(b => b.Title == k.Title && b.Author == k.Author);
+                if (mevcut != null)
+                {
+                    var eskiAciklama = (mevcut.Description ?? "").Trim();
+                    var yeniAciklama = (k.Description ?? "").Trim();
+                    if (eskiAciklama.Length < KisaAciklamaSiniri && yeniAciklama.Length > eskiAciklama.Length)
+                    {
+                        mevcut.Description = k.Description;
+                        guncellenen++;
+                    }
                     continue;
+                }
 
                 // Kategoriyi bul, yoksa oluştur
                 var kategoriAdi = string.IsNullOrWhiteSpace(k.Category) ? "Diğer" : k.Category;
@@ -89,10 +105,10 @@ namespace BookNest.Data
                 eklenen++;
             }
 
-            if (eklenen > 0)
+            if (eklenen > 0 || guncellenen > 0)
                 await context.SaveChangesAsync();
 
-            return eklenen;
+            return (eklenen, guncellenen);
         }
     }
 }

@@ -3,6 +3,83 @@
 @{
     ViewData["Title"] = "Privacy Policy";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<style>
+    .pv {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 1.5rem 0 4rem;
+        color: var(--ink);
+    }
+    .pv-eyebrow { font-size: .95rem; font-weight: 700; color: var(--ink); }
+    .pv h1 {
+        font-family: var(--font-serif);
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--brown-dark);
+        margin: .3rem 0 0;
+    }
+    .pv-rule { border: 0; border-top: 1px solid var(--line); opacity: 1; margin: 1.25rem 0 1.5rem; }
+    .pv h2 {
+        font-family: var(--font-serif);
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--brown-dark);
+        margin: 2rem 0 .6rem;
+    }
+    .pv p, .pv li { line-height: 1.65; }
+    .pv ul { padding-left: 1.2rem; }
+    .pv .pv-note { color: var(--muted); font-size: .9rem; }
+</style>
+
+<div class="pv">
+    <div class="pv-eyebrow">Legal</div>
+    <h1>Privacy Policy</h1>
+    <hr class="pv-rule" />
+
+    <p>
+        BookNest is a social book app where you can discover books, keep reading shelves,
+        rate and review what you read, and set a yearly reading goal. This page explains
+        what information BookNest keeps and how it is used.
+    </p>
+
+    <h2>What we collect</h2>
+    <ul>
+        <li><strong>Account details:</strong> your username and email address. Your password is never stored as plain text; it is stored only in a hashed form.</li>
+        <li><strong>Your reading activity:</strong> the books you add to your shelves, favorites, the dates you finished books, and your yearly reading goal.</li>
+        <li><strong>Your contributions:</strong> the ratings, reviews, replies and likes you post. Reviews and replies are shown publicly together with your username.</li>
+    </ul>
+
+    <h2>How we use it</h2>
+    <ul>
+        <li>To sign you in and keep your shelves, ratings and reading goal tied to your account.</li>
+        <li>To show book ratings and reviews to other readers.</li>
+        <li>To suggest books on the "For You" page based on what is on your shelves and what you rated.</li>
+    </ul>
+    <p>We do not sell your information and we do not use it for advertising.</p>
+
+    <h2>Cookies</h2>
+    <p>
+        BookNest uses a cookie to keep you signed in. It is needed for the site to work
+        and is removed when you sign out or when it expires.
+    </p>
+
+    <h2>Third-party services</h2>
+    <ul>
+        <li><strong>Google Books and Open Library:</strong> BookNest looks up book titles, authors and cover images from these services. Only the book search text is sent, never your personal information.</li>
+        <li><strong>Google Fonts:</strong> the site loads its fonts from Google Fonts, so your browser connects to Google's servers when a page opens.</li>
+    </ul>
+
+    <h2>Your choices</h2>
+    <p>
+        You can change or remove your own shelves, ratings and reviews at any time while
+        signed in. If you would like your account removed, please contact the BookNest team.
+    </p>
+
+    <h2>Changes to this policy</h2>
+    <p>
+        We may update this page as BookNest grows. The latest version is always available here.
+    </p>
+
+    <p class="pv-note">BookNest is a student project. Last updated: December 2026.</p>
+</div>

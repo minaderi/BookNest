@@ -23,21 +23,33 @@ namespace BookNest.Services
             _apiKey = config["GoogleBooks:ApiKey"];
         }
 
-        public async Task<List<BookSearchResult>> SearchAsync(string query)
+        // Ana sayfa için: kitap adı + yazara göre kapak adresi bulur, bulamazsa "" döner
+        public async Task<string> FindCoverAsync(string title, string author, CancellationToken ct = default)
+        {
+            var kesin = await SearchAsync($"intitle:\"{title}\" inauthor:\"{author}\"", ct);
+            var kapak = kesin.Select(r => r.CoverImageUrl).FirstOrDefault(u => !string.IsNullOrEmpty(u));
+            if (!string.IsNullOrEmpty(kapak)) return kapak;
+
+            var genis = await SearchAsync($"{title} {author}", ct);
+            kapak = genis.Select(r => r.CoverImageUrl).FirstOrDefault(u => !string.IsNullOrEmpty(u));
+            return kapak ?? "";
+        }
+
+        public async Task<List<BookSearchResult>> SearchAsync(string query, CancellationToken ct = default)
         {
             var results = new List<BookSearchResult>();
             if (string.IsNullOrWhiteSpace(query)) return results;
 
             var url = "https://www.googleapis.com/books/v1/volumes"
                     + $"?q={Uri.EscapeDataString(query)}&maxResults=10&printType=books";
-                    if (!string.IsNullOrEmpty(_apiKey))
-                        url += $"&key={Uri.EscapeDataString(_apiKey)}";
+            if (!string.IsNullOrEmpty(_apiKey))
+                url += $"&key={Uri.EscapeDataString(_apiKey)}";
 
-            using var response = await _http.GetAsync(url);
+            using var response = await _http.GetAsync(url, ct);
             if (!response.IsSuccessStatusCode) return results;
 
-            using var stream = await response.Content.ReadAsStreamAsync();
-            using var doc = await JsonDocument.ParseAsync(stream);
+            using var stream = await response.Content.ReadAsStreamAsync(ct);
+            using var doc = await JsonDocument.ParseAsync(stream, cancellationToken: ct);
 
             if (!doc.RootElement.TryGetProperty("items", out var items)) return results;
 
@@ -67,8 +79,7 @@ namespace BookNest.Services
 
                 var cover = "";
                 if (info.TryGetProperty("imageLinks", out var img) && img.TryGetProperty("thumbnail", out var th))
-                    cover = (th.GetString() ?? "").Replace("http://", "https://");
-
+                 cover = (th.GetString() ?? "").Replace("http://", "https://").Replace("&edge=curl", "").Replace("zoom=1", "zoom=2");
                 results.Add(new BookSearchResult
                 {
                     Title = title,

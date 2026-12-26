@@ -5,9 +5,9 @@
 }
 
 <div class="container mt-4">
-    <div class="text-center mb-5">
-        <h1 class="display-4 fw-bold" style="color: var(--brown-dark);">Welcome to BookNest</h1>
-        <p class="lead text-muted">Organize your reading, discover new books and write reviews.</p>
+    <div class="text-center mb-4">
+        <h1 class="fw-bold" style="color: var(--brown-dark); font-size: 2rem;">Welcome to BookNest</h1>
+        <p class="text-muted mb-0" style="font-size: 1rem;">Organize your reading, discover new books and write reviews.</p>
     </div>
 
     @foreach (var liste in Model.Listeler)
@@ -26,7 +26,14 @@
                 {
                     <a class="bn-shelf-book"
                        href="@(kitap.Id != null ? Url.Page("/Books/Details", new { id = kitap.Id }) : null)">
-                        <img src="@kitap.Kapak" alt="@kitap.Baslik" loading="lazy" />
+                        @if (!string.IsNullOrEmpty(kitap.Kapak))
+                        {
+                            <img src="@kitap.Kapak" alt="@kitap.Baslik" loading="lazy" />
+                        }
+                        else
+                        {
+                            <div class="bn-shelf-nocover">@kitap.Baslik</div>
+                        }
                         <div class="bn-shelf-book-title">@kitap.Baslik</div>
                         <div class="bn-shelf-book-author">@kitap.Yazar</div>
                     </a>
